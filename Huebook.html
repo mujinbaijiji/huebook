@@ -596,7 +596,7 @@ function lab(){
  const point=h=>{let o=cv('hsv')(h);return [o.h??0,o.s*100,o.v*100]}
  const toHex=([h,s,v])=>fmt({mode:'hsv',h,s:s/100,v:v/100})
  let pts=[],active=0,turn=0,bg=colors[3],queued=0
- main.innerHTML=title('配色实验','绕圆心调色相，向外拖提高饱和度。选中任一色点可输入角度、饱和度和明度。')+`
+ main.innerHTML=title('配色实验','转动 1 号，整组跟着转。拖动 2 号及其他副色，只调整该点。向外拖可提高选中色点的饱和度。')+`
  <div class=tabs id=rules>${names.map(n=>'<button>'+n+'</button>').join('')}</div>
  <div class=labGrid><section class=box>
  <div id=disk tabindex=0 role=group aria-label="实心色盘，方向键调整角度"><canvas width=680 height=680></canvas><svg viewBox="0 0 360 360"></svg></div>
@@ -629,7 +629,8 @@ function lab(){
  function extract(){bg=motif.palette[3];pts=motif.palette.slice(0,3).map(point);harmony=7;active=0;turn=0;rawView=false;renderAll()}
  function move(h,s,v){
  let shift=h-pts[active][0]
- if(harmony!==7)pts.forEach(p=>p[0]=wrapAngle(p[0]+shift))
+ if(active===0)pts.slice(1).forEach(p=>p[0]=wrapAngle(p[0]+shift))
+ else harmony=7
  pts[active]=[wrapAngle(h),Math.max(0,Math.min(100,s)),Math.max(0,Math.min(100,v))]
  rawView=false;renderAll()
  }
@@ -653,7 +654,7 @@ function lab(){
  if(a.children.length!==pts.length){
  a.innerHTML=pts.map((_,i)=>'<div><button>'+(i+1)+'</button><label>角度 <input type=number step=".1" aria-label="色点'+(i+1)+'角度"></label>'+(i?'<label>偏移 <input type=number step=".1" aria-label="色点'+(i+1)+'偏移"></label>':'<b>主色</b>')+'</div>').join('')
  ;[...a.children].forEach((row,i)=>{row.firstChild.onclick=()=>{active=i;renderAll()};row.querySelectorAll('input').forEach((el,j)=>el.onchange=()=>{
- if(Number.isFinite(el.valueAsNumber)){active=i;if(i)harmony=7;move((j?pts[0][0]:0)+el.valueAsNumber,pts[i][1],pts[i][2])}else renderAll()})})
+ if(Number.isFinite(el.valueAsNumber)){active=i;move((j?pts[0][0]:0)+el.valueAsNumber,pts[i][1],pts[i][2])}else renderAll()})})
  }
  ;[...a.children].forEach((row,i)=>{row.firstChild.style.background=scheme[i];row.firstChild.style.color=ink(scheme[i]);row.querySelectorAll('input').forEach((el,j)=>{if(document.activeElement!==el||el.value!=='')el.value=digits(wrapAngle(pts[i][0]-(j?pts[0][0]:0)))%360})})
  }
@@ -668,7 +669,7 @@ function lab(){
  ;[...$('#rules').children].forEach((b,i)=>b.classList.toggle('on',i===harmony))
  inputs.forEach((el,i)=>el.value=digits(p[Math.floor(i/2)])%(i<2?360:101))
  $('#spotHex').value=scheme[active].toUpperCase();$('#spotColor').value=scheme[active];$('#ground').value=bg
- $('#ruleNote').textContent=(harmony===7?'自由配色 · 每个色点独立移动。':'角度联动 · 拖动任意色点同步旋转。修改副色的角度或偏移后，切到自由配色。')+'色盘亮度跟随选中点。'
+ $('#ruleNote').textContent=active===0?'主色联动 · 保持各副色与 1 号的角度差。饱和度和明度单独调整。':'正在调整 '+(active+1)+' 号 · 修改后进入自由配色。再转 1 号，整组会保持新的角度差。'
  $('#addDot').disabled=pts.length>=6;$('#removeDot').disabled=pts.length<=2
  rows();rememberPalette={...snap(),seed:hex}
  $('#customTools').style.display=motif?'flex':'none';$('#toCloth').hidden=!!motif
