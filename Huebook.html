@@ -596,7 +596,7 @@ function lab(){
  const point=h=>{let o=cv('hsv')(h);return [o.h??0,o.s*100,o.v*100]}
  const toHex=([h,s,v])=>fmt({mode:'hsv',h,s:s/100,v:v/100})
  let pts=[],active=0,turn=0,bg=colors[3],queued=0
- main.innerHTML=title('配色实验','转动 1 号，整组跟着转。拖动 2 号及其他副色，只调整该点。向外拖可提高选中色点的饱和度。')+`
+ main.innerHTML=title('配色实验','拖动 1 号，整组一起旋转、向外展开或向内收拢。单独拖动副色只改变该点。')+`
  <div class=tabs id=rules>${names.map(n=>'<button>'+n+'</button>').join('')}</div>
  <div class=labGrid><section class=box>
  <div id=disk tabindex=0 role=group aria-label="实心色盘，方向键调整角度"><canvas width=680 height=680></canvas><svg viewBox="0 0 360 360"></svg></div>
@@ -627,9 +627,17 @@ function lab(){
  function restore(o){pts=o.pts.map(p=>p.slice());bg=o.bg;turn=o.turn;harmony=o.harmony;active=0;rawView=false;renderAll()}
  function original(){motif=null;bg='#fff8f0';turn=0;active=0;rawView=false;pts=['#ebc0d3','#92c0c7','#c4c8b0'].map(point);harmony=7;renderAll()}
  function extract(){bg=motif.palette[3];pts=motif.palette.slice(0,3).map(point);harmony=7;active=0;turn=0;rawView=false;renderAll()}
+ // Keep unclipped radial differences when a secondary hits the rim or center.
+ const radialGap=new WeakMap()
  function move(h,s,v){
+ s=Math.max(0,Math.min(100,s))
  let shift=h-pts[active][0]
- if(active===0)pts.slice(1).forEach(p=>p[0]=wrapAngle(p[0]+shift))
+ if(active===0)pts.slice(1).forEach(p=>{
+   const gap=radialGap.get(p)??(p[1]-pts[0][1])
+   radialGap.set(p,gap)
+   p[0]=wrapAngle(p[0]+shift)
+   p[1]=Math.max(0,Math.min(100,s+gap))
+ })
  else harmony=7
  pts[active]=[wrapAngle(h),Math.max(0,Math.min(100,s)),Math.max(0,Math.min(100,v))]
  rawView=false;renderAll()
@@ -669,7 +677,7 @@ function lab(){
  ;[...$('#rules').children].forEach((b,i)=>b.classList.toggle('on',i===harmony))
  inputs.forEach((el,i)=>el.value=digits(p[Math.floor(i/2)])%(i<2?360:101))
  $('#spotHex').value=scheme[active].toUpperCase();$('#spotColor').value=scheme[active];$('#ground').value=bg
- $('#ruleNote').textContent=active===0?'主色联动 · 保持各副色与 1 号的角度差。饱和度和明度单独调整。':'正在调整 '+(active+1)+' 号 · 修改后进入自由配色。再转 1 号，整组会保持新的角度差。'
+ $('#ruleNote').textContent=active===0?'主色联动 · 色相同步旋转，饱和度同步增减，明度独立。到达圆心或外缘的色点会停在边界。':'正在调整 '+(active+1)+' 号 · 修改后进入自由配色。再转 1 号，整组会保持新的角度差。'
  $('#addDot').disabled=pts.length>=6;$('#removeDot').disabled=pts.length<=2
  rows();rememberPalette={...snap(),seed:hex}
  $('#customTools').style.display=motif?'flex':'none';$('#toCloth').hidden=!!motif
@@ -681,7 +689,7 @@ function lab(){
  else $('#fabricLive').innerHTML=pattern(...labColors.slice(0,3),460,270,bg)
  }
  $('#addDot').onclick=()=>{harmony=7;let [h,s,v]=pts.at(-1);pts.push([wrapAngle(h+35),s,v]);active=pts.length-1;renderAll()}
- $('#removeDot').onclick=()=>{harmony=7;pts.splice(active,1);turn=active=0;renderAll()}
+ $('#removeDot').onclick=()=>{harmony=7;pts.splice(active,1);if(!active)pts.forEach(p=>radialGap.delete(p));turn=active=0;renderAll()}
  $('#rotateRoles').onclick=()=>{turn=(turn+1)%pts.length;rawView=false;renderAll()}
  $('#ground').oninput=e=>{bg=e.target.value;rawView=false;renderAll()}
  $('#restore').onclick=original
