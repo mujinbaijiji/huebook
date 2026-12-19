@@ -7,3 +7,5 @@
 学习进度和收藏保存在当前浏览器，取色图片在本机处理。网页显示「已缓存」后可离线访问。也可以下载 Huebook.html 独立打开。
 
 本站从 main 分支根目录发布。更新页面时同步更新离线单文件和 sw.js 缓存版本。颜色计算使用 Culori，许可见 culori.LICENSE.txt。
+
+[对标调色](https://mujinbaijiji.github.io/huebook/#grade) · 双图取样、飞思和剪映操作教程。照片只在本机处理。
