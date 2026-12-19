@@ -1,6 +1,6 @@
 const root = new URL('./', self.location).href
-const name = 'huebook-static-v2'
-const files = ['./','atlas.css','atlas.js','studio.js','practice.js','culori.min.js','Huebook.html']
+const name = 'huebook-static-v3'
+const files = ['./','atlas.css','atlas.js','studio.js','practice.js','palette.js','culori.min.js','Huebook.html']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache = await caches.open(name)
   await cache.addAll(files.map(path=>new Request(new URL(path,root),{cache:'reload'})))

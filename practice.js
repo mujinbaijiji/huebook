@@ -1,9 +1,4 @@
 let labColors=[]
-function previewFabric(turn){
- const n=scheme.length,at=i=>scheme[(i+turn)%n]
- labColors=[at(0),at(1),n===2?at(1):at(2),colors[3]]
- $('#liveFabric').innerHTML=pattern(...labColors.slice(0,3),460,190,labColors[3])+'<div class="row roleKeys">'+labColors.slice(0,3).map((c,i)=>'<span><i style="background:'+c+'"></i>'+['萝卜','叶 A','叶 B'][i]+' '+c.toUpperCase()+'</span>').join('')+'</div>'
-}
 const standardLesson=course
 course=i=>{
  standardLesson(i)
@@ -67,8 +62,8 @@ function tutor(i){select('#apps',i);let [name,steps,source]=docs[i];$('#tutorial
 ;[...$('#apps').children].forEach((b,i)=>b.onclick=()=>tutor(i));tutor(0)
 $('#desk').insertAdjacentHTML('beforeend','<details open><summary>第一次练习 · 试着把三个位置都调近</summary><ol class=lessonSteps><li>看浅色区域，先把曝光推到约 +0.7 EV。比较 ΔL* 与零的距离。</li><li>试着把色温往冷调、色调往绿移。每调一次，看 a* 和 b* 差距有没有缩小。</li><li>切到暗部检查层次，再选主体色看粉球。只改选中色饱和度，观察青球有没有跟着变。</li><li>按「查看原片」回看。单点变好，整张图却不自然时，优先保住产品真实色与纹理。</li></ol><p class=muted>以上起点仅适用于内置练习图。换图后请重新选取三个区域。</p></details>')
 let pics=[$('#pic0'),$('#pic1')],contexts=pics.map(c=>c.getContext('2d',{willReadFrequently:true})),raw,region=0,points,show=false,frame,active=0
-const fields=[['曝光 EV',-2,2,.05],['色温 · 冷 / 暖',-60,60,1],['色调 · 绿 / 品红',-60,60,1],['对比度',-60,60,1],['高光',-80,80,1],['阴影',-80,80,1],['全局饱和度',-100,100,1],['选中色相偏移 °',-90,90,1],['选中色饱和度',-100,100,1],['选中色明暗',-60,60,1]]
-$('#adjustments').innerHTML=fields.map(([t,min,max,step],i)=>(i==7?'<div class=note style="padding:9px;font-size:14px" id=targetHue></div>':'')+'<label><span class=between>'+t+'<b>0</b></span><input type=range aria-label="'+t+'" min="'+min+'" max="'+max+'" step="'+step+'" value=0></label>').join('')
+const fields=[['曝光 EV',-2,2,.05],['色温 · 冷 / 暖',-60,60,1],['色调 · 绿 / 品红',-60,60,1],['对比度',-60,60,1],['高光',-80,80,1],['阴影',-80,80,1],['全局饱和度',-100,100,1],['选中色相偏移 °',-90,90,1],['选中色饱和度',-100,100,1],['选中色明暗',-60,60,1],['L* 明度偏移',-30,30,.5],['a* 绿 − / 红 +',-40,40,.5],['b* 蓝 − / 黄 +',-40,40,.5],['HSB · B 明度偏移 %',-40,40,1]]
+$('#adjustments').innerHTML=fields.map(([t,min,max,step],i)=>(i==10?'<div class=note style="padding:10px;font-size:14px">全局精调 · Lab D50 与 HSB<br>b* 控制蓝黄。B 是最大 RGB 通道占比，按百分点调整。</div>':i==7?'<div class=note style="padding:9px;font-size:14px" id=targetHue></div>':'')+'<label><span class=between>'+t+'<b>0</b></span><input type=range aria-label="'+t+'" min="'+min+'" max="'+max+'" step="'+step+'" value=0></label>').join('')
 let knobs=[...document.querySelectorAll('#adjustments input')],clip=n=>Math.max(0,Math.min(1,n))
 function setCanvas(i,w,h){pics[i].width=w;pics[i].height=h}
 function sampleImage(){
@@ -95,7 +90,7 @@ function sample(i,slot,src){
 }
 function hue(r,g,b){let m=Math.max(r,g,b),d=m-Math.min(r,g,b);if(d<1)return 0;return ((m==r?(g-b)/d:m==g?2+(b-r)/d:4+(r-g)/d)*60+360)%360}
 function paint(){
- let [ev,temp,tint,contrast,hi,lo,sat,shift,fine,bright]=knobs.map(k=>{k.previousElementSibling.lastChild.textContent=k.value;return +k.value})
+ let [ev,temp,tint,contrast,hi,lo,sat,shift,fine,bright,dl,da,db,dv]=knobs.map(k=>{k.previousElementSibling.lastChild.textContent=k.value;return +k.value})
  let target=cv('hsv')(sample(1,2,raw)),h=target.h||0,local=target.s>.06
  $('#targetHue').textContent=local?'局部调整 · 取自主体色 '+r(h)+'° 附近 ±45°':'先在「主体色」点选有颜色的区域，启用局部调整'
  let out=contexts[1].createImageData(raw.width,raw.height),src=raw.data,d=out.data
@@ -109,23 +104,24 @@ function paint(){
  let mult=(1+sat/100)*(1+w*fine/100),f=1+w*(cos-1),s=w*sn
  d[i]=base+mult*((a-y)*f+s*(c-b));d[i+1]=base+mult*((b-y)*f+s*(a-c));d[i+2]=base+mult*((c-y)*f+s*(b-a));d[i+3]=255
  }
+ if(dl||da||db||dv)adjustAxes(d,dl,da,db,dv)
  contexts[1].putImageData(show?raw:out,0,0);report()
 }
 function report(){
  select('#regions',region)
- let labs=pics.map((c,i)=>{let rgb=sample(i,region),o=cv('lab')(rgb),[x,y]=points[region][i];Object.assign(c.nextElementSibling.style,{left:x*100+'%',top:y*100+'%'});$('#read'+i).innerHTML='<i class=chip style="background:'+fmt(rgb)+'"></i>'+fmt(rgb)+' · Lab '+[o.l,o.a,o.b].map(r).join(' ');return o})
+ let labs=pics.map((c,i)=>{let rgb=sample(i,region),o=cv('lab')(rgb),hsv=cv('hsv')(rgb),[x,y]=points[region][i];Object.assign(c.nextElementSibling.style,{left:x*100+'%',top:y*100+'%'});$('#read'+i).innerHTML='<i class=chip style="background:'+fmt(rgb)+'"></i>'+fmt(rgb)+' · RGB '+[rgb.r,rgb.g,rgb.b].map(n=>r(n*255)).join(' ')+'<span>L* '+o.l.toFixed(1)+'　a* '+o.a.toFixed(1)+'　<strong>b* '+o.b.toFixed(1)+'</strong></span><span>H '+(hsv.h==null?'—':r(hsv.h)%360+'°')+'　S '+r(100*hsv.s)+'%　<strong>B '+(100*hsv.v).toFixed(1)+'%</strong></span>';return o})
  let [a,b]=labs,L=b.l-a.l,A=b.a-a.a,B=b.b-a.b,D=C.differenceCiede2000()(a,b)
  let tips=[]
  if(Math.abs(L)>2)tips.push((L>0?'偏亮，降低':'偏暗，提高')+['曝光，注意白色纹理','阴影，避免抬灰黑位','选中色明暗'][region])
  if(region!==2){
- if(Math.abs(B)>2)tips.push(B>0?'偏黄，色温往冷调':'偏蓝，色温往暖调')
+ if(Math.abs(B)>2)tips.push(B>0?'偏黄，降低 b* 或把色温往冷调':'偏蓝，提高 b* 或把色温往暖调')
  if(Math.abs(A)>2)tips.push(A>0?'偏红，色调稍往绿移':'偏绿，色调稍往品红移')
  }else{
  let c=cv('lch')(a),e=cv('lch')(b),delta=((c.h||0)-(e.h||0)+540)%360-180
  if(Math.abs(delta)>3&&Math.min(c.c,e.c)>5)tips.push('尝试向'+(delta>0?'右':'左')+'微调色相，检查相近色区域')
  if(Math.abs(c.c-e.c)>2)tips.push((c.c>e.c?'增加':'降低')+'选中色饱和度')
  }
- $('#diagnosis').innerHTML='<b>'+(show?'原片':'当前图')+' − 参考图　ΔE00 '+D.toFixed(1)+'</b><p>'+['L*','a*','b*'].map((n,i)=>'Δ'+n+' '+[L,A,B][i].toFixed(1)).join('　')+'</p><p>'+(tips.length?'当前取样'+tips.join('。同时')+'。':'这个点已较接近，换个位置检查。')+'</p><p class=muted>5 × 5 像素均值，Lab D50。单点只提示方向。不同材质、光源或构图不能靠一个点判断整张图。</p>'
+ $('#diagnosis').innerHTML='<b>'+(show?'原片':'当前图')+' − 参考图　ΔE00 '+D.toFixed(1)+'</b><p>'+['L*','a*','b*'].map((n,i)=>'Δ'+n+' '+[L,A,B][i].toFixed(1)).join('　')+'　ΔB '+((cv('hsv')(sample(1,region)).v-cv('hsv')(sample(0,region)).v)*100).toFixed(1)+' 个百分点'+'</p><p>'+(tips.length?'当前取样'+tips.join('。同时')+'。':'这个点已较接近，换个位置检查。')+'</p><p class=muted>5 × 5 像素均值，Lab D50。单点只提示方向。不同材质、光源或构图不能靠一个点判断整张图。</p>'
 }
 function compare(flag){show=flag;$('#before').textContent=flag?'返回调整后':'查看原片';$('#before').classList.toggle('picked',flag);paint()}
 function zero(){knobs.forEach(el=>el.value=0);compare(false)}

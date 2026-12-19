@@ -50,14 +50,14 @@ rep(6,j=>'<circle cx="'+(94+38*j)+'" cy="90" r="59" fill="hsl('+(245-j*13)+' 64%
 rep(5,j=>'<g transform="translate('+(60+j*53)+' 35)"><rect width="49" height="110" fill="white"/><rect x="4" y="4" width="41" height="78" fill="'+inks[j+3]+'"/><path d="M5 90h30m-30 6h22" stroke="#444"/></g>')][i]+'</svg>'}
 
 const lessons=[
-['光与颜色','从屏幕的 RGB 到纸上的 CMYK','两束红光和绿光交叠，可以看到黄色。纸上的黄色墨层则主要吸收蓝光，让红、绿波段更多地返回眼睛。前者是加色，后者是减色。实际颜料还会散射光，所以用屏幕叠色预测颜料混合往往不准。','屏幕上的白由显示器产生，纸和面料上的白受光源和材料共同影响。把同一张白纸带到窗边和暖灯下，先让眼睛适应，再把两种光同时照在纸上，比较交界处。','RGB 中红和绿都开到最大，蓝为零，得到什么？','黄色','品红','红和绿叠加得到 #FFFF00。品红由红和蓝叠加得到。','convert'],
+['光与颜色','拖动 RGB 色光，体验 CMYK 叠印','两束红光和绿光交叠，可以看到黄色。纸上的黄色墨层则主要吸收蓝光，让红、绿波段更多地返回眼睛。前者是加色，后者是减色。实际颜料还会散射光，所以用屏幕叠色预测颜料混合往往不准。','屏幕上的白由显示器产生，纸和面料上的白受光源和材料共同影响。把同一张白纸带到窗边和暖灯下，先让眼睛适应，再把两种光同时照在纸上，比较交界处。','RGB 中红和绿都开到最大，蓝为零，得到什么？','黄色','品红','红和绿叠加得到 #FFFF00。品红由红和蓝叠加得到。','convert'],
 ['色相与配色','在色相环上看懂互补与分裂互补','在 HSB 色环上，主色转 180° 是互补色。把互补色向两侧各转 30°，就得到常见的分裂互补组合。两边的角度可以调整。色相环只告诉你方向，面积、明暗和彩度决定了谁先被看见。','将青蓝 #92C0C7 设为主色。它约为 188°，互补色在 8°，常见分裂点在 338° 和 38°。原图粉色约 333°，浅黄绿约 70°，所以只能说接近。低饱和色的色相容易受光线影响。','从 188° 出发，哪个是它的互补色相？','278°','8°','188 加 180 得 368，绕回一圈就是 8°。','lab'],
 ['印花里的色彩统一','用小萝卜练习主色、配角与留白','把图案拆成三个角色。粉色重复在每个萝卜上，建立连续性。青叶对比明显，浅绿叶让节奏缓下来。底布面积最大，即使只稍微偏黄，也可能改变粉色的观感。','先把两种叶子设成一样的青蓝，再让其中一组变成灰绿。对照哪一版更容易看出重复单元。最后只改底色，看同一粉色是否显得更冷。','想验证底布对粉色观感的影响，应该怎么做？','只换底色','同时换底和叶','一次只改变一个条件，才能判断谁在影响观感。','print'],
 ['明度与彩度','分清 HSB、HSL 和 OKLCH','HSB 的 B 取 RGB 最大通道，HSL 的 L 取最大和最小通道的平均值。纯黄和纯蓝的 B 都是 100%，L 都是 50%，人眼却通常觉得黄更亮。OKLCH 的 L 更适合比较感知明度。','在转换器分别输入 #FFFF00 和 #0000FF，比较 OKLCH。做系列色时先接近目标 L，再调整 C。超出 sRGB 时应降低彩度，并在实际底色上复看。','哪个参数更适合比较蓝和黄的感知明度？','HSB 的 B','OKLCH 的 L','感知明度仍会受背景和观看环境影响。','convert'],
 ['调色与视觉关系','判断偏色，控制暗部、中间调和高光','先找你确定应该中性的区域。RGB 曲线中，抬高蓝通道会偏蓝，降低会偏黄。红对应青，绿对应品红。若只有阴影偏黄，在曲线暗部轻抬蓝通道，在中间调放锚点，观察高光是否保持。','给一组产品图调色，先统一曝光和白平衡，再匹配背景、面料和肤色。用转换器取样多个位置。奶油色底布本来就偏暖，强行调成中性灰会丢掉设计意图。','中性灰的 R、G 接近，B 明显偏低，会偏向哪种颜色？','黄色','蓝色','红和绿占比更大，所以偏黄。','convert'],
 ['从屏幕到面料','读懂色域、光源、色差与打样','先用实物确认标准样和底布，约定光源、观察者、测量几何、衬底与叠层。标准样和打样应在相同条件下测量。用约定光源检查后，再换到使用环境看是否出现同色异谱。','用打样减标准样。ΔL* 为负表示偏暗，Δa* 为正表示更偏红，Δb* 为正表示更偏黄。总色差能描述差异大小，方向要看各分量。验收公式和容差需与工厂约定。','打样 L* 为 81，标准样为 85，打样如何？','偏亮','偏暗','ΔL* 为 −4。方向与样品相减的顺序有关。','diff']]
 const title=(t,d='')=>'<div class="section"><h2>'+t+'</h2><p>'+d+'</p></div>',link=(n,t)=>'<a href="#'+n+'" class="btn dark">'+(t||navs[n])+'</a>'
-function home(){let next=lessons.findIndex((_,i)=>!done.includes(i));main.innerHTML='<div class="hero"><div class="ey">HUEBOOK　/　COLOR STUDIES</div><h1>色彩研习室</h1><p>从一枚色样开始，读懂颜色，练习配色与调色。</p><div class="row">'+link('course'+Math.max(next,0),next<0?'重新温习':done.length?'继续学习':'开始学习')+'<a class="btn" href="#convert">转换色值</a><a class="btn" href="#grade">对标调色</a></div>'+fan+'</div><div class="between section"><h2>学习路径</h2><div class="row muted">已学 '+done.length+' / 6 <div class="bar"><div style="width:'+done.length/6*100+'%"></div></div></div></div><div class="grid">'+lessons.map(([a,b],i)=>'<a class="card" href="#course'+i+'">'+art(i)+'<div class="pad"><h3>'+a+(done.includes(i)?' ✓':'')+'</h3><p>'+b+'</p></div></a>').join('')+'</div>'}
+function home(){let next=lessons.findIndex((_,i)=>!done.includes(i));main.innerHTML='<div class="hero"><div class="ey">HUEBOOK　/　COLOR STUDIES</div><h1>色彩研习室</h1><p>转动色盘，给印花换色，再用参考图练习调色。</p><div class="row">'+link('course'+Math.max(next,0),next<0?'重新温习':done.length?'继续学习':'开始学习')+'<a class="btn" href="#lab">配色实验</a><a class="btn" href="#grade">对标调色</a></div>'+fan+'</div><div class="homeTools"><a href="#lab"><h3>实心色盘</h3><p>算角度 · 上传花稿 · 保存配色</p></a><a href="#grade"><h3>对标调色</h3><p>对照 Lab 与 HSB · 练习蓝黄轴</p></a><a href="#convert"><h3>色值转换</h3><p>照片取色 · Mac 小数 · 复制色值</p></a></div><div class="between section"><h2>学习路径</h2><div class="row muted">已学 '+done.length+' / 6 <div class="bar"><div style="width:'+done.length/6*100+'%"></div></div></div></div><div class="grid">'+lessons.map(([a,b],i)=>'<a class="card" href="#course'+i+'">'+art(i)+'<div class="pad"><h3>'+a+(done.includes(i)?' ✓':'')+'</h3><p>'+b+'</p></div></a>').join('')+'</div>'}
 function course(i){let [a,b,c,d,q,x,y,z,n]=lessons[i];main.innerHTML='<article><a href="#home" class="muted">研习首页 / 学习路径</a>'+title(a,b)+art(i)+'<p>'+c+'</p><div class="note"><b>动手试一试</b><p>'+d+'</p></div><div class="row">'+link(n,n=='diff'?'色差实验':null)+'</div><section class="box"><h3>'+q+'</h3><div class="row"><button onclick="answer(0)">'+x+'</button><button onclick="answer(1)">'+y+'</button></div><p id=result></p></section></article>';window.answer=k=>{let yes=k===i%2;if(yes&&!done.includes(i)){done.push(i);write('done',done)}$('#result').innerHTML=(yes?'答对了。':'再想一想。')+z+(yes?'<br><br>'+link(i==5?'home':'course'+(i+1),i==5?'回到首页':'下一课'):'')}}
 function set(h){hex=h.toLowerCase();write('current',hex)}
 const ink=h=>C.wcagLuminance(h)>.31?'#201e27':'white',saveBtn='<button onclick="save()">♡ 收藏当前色</button>',swatchBtn=h=>'<button onclick="choose(this.textContent)" style="background:'+h+';color:'+ink(h)+'">'+h.toUpperCase()+'</button>'
@@ -82,17 +82,6 @@ $('#vals').innerHTML=Object.entries(vals).map(([k,v])=>'<button class=value styl
 function loadImageFile(e){if(!e.files.length)return;let img=new Image;img.onload=()=>{let a=$('#photo'),c=a.getContext('2d');a.width=img.width;a.height=img.height;c.fillStyle='white';c.fillRect(0,0,a.width,a.height);c.drawImage(img,0,0);URL.revokeObjectURL(img.src);a.onclick=e=>{let [r,g,b]=c.getImageData(e.offsetX*a.width/a.clientWidth,e.offsetY*a.height/a.clientHeight,1,1).data;change(fmt('rgb('+[r,g,b]+')'))}};img.src=URL.createObjectURL(e.files[0])}
 
 let harmony=3,colors=['#ebc0d3','#92c0c7','#c4c8b0','#fff8f0'],scheme=[]
-function lab(){let rules=['单色','类似色','互补色','分裂互补','三角','正方形','矩形'],angles=[[0,0,0],[-30,0,30],[0,180],[0,150,210],[0,120,240],[0,90,180,270],[0,60,180,240]][harmony];main.innerHTML=title('配色实验','以 HSB 色相环为准。试着改变主色，观察其他色点如何移动。')+'<div class=tabs>'+rules.map((t,i)=>'<button class="'+(i==harmony?'on':'')+'" onclick="harmony='+i+';lab()">'+t+'</button>').join('')+'</div><div class="two labLayout"><div class=box><div id=wheel tabindex="0" role="slider" aria-label="拖动色环改变主色色相" aria-valuemin="0" aria-valuemax="359" style="touch-action:none;cursor:grab;user-select:none"></div><p class=muted>拖动任一圆点，整组配色同步旋转。点彩环选主色，方向键微调 1°。</p></div><div class=box>'+picker()+'<label>主色色相 <span id=degree></span><input aria-label="主色色相" type=range min=0 max=359 id=hue></label><div id=pal></div><div id=liveFabric></div><div class="row clothBtns"><button id=rotateRoles>轮换图案用色</button><label class=row>底布<input type=color id=baseCloth></label></div><p id=tip></p><div class=row><button onclick="change(\'#92c0c7\')">试用小萝卜青蓝</button><button class=dark onclick="colors=labColors.slice();location.hash=\'print\'">编辑尺寸与导出</button></div><p class=muted>点击色块可在转换器精调。四色方案可轮换第 4 色进入图案。相同的 B 值不保证视觉明度相等。</p></div></div>'
-let turn=0;$('#baseCloth').value=colors[3];$('#baseCloth').oninput=()=>{colors[3]=$('#baseCloth').value;previewFabric(turn)};$('#rotateRoles').onclick=()=>{turn=(turn+1)%scheme.length;previewFabric(turn)};let wheel=$('#wheel'),base,deg,drag=null,offset=0
-function spin(x){deg=(r(x)+720)%360;let current={...base,h:deg,s:base.s||.5,v:base.v||.8};change(fmt(current),current)}
-function polar(e){let b=wheel.firstChild.getBoundingClientRect(),x=(e.clientX-b.left)*340/b.width-170,y=(e.clientY-b.top)*340/b.height-170;return [Math.atan2(x,-y)*180/Math.PI,Math.hypot(x,y),x+170,y+170]}
-wheel.onpointerdown=e=>{if(drag!==null||e.button!==0)return;let [a,d,x,y]=polar(e),idx=[...wheel.querySelectorAll('circle')].findIndex(el=>Math.hypot(x-el.cx.baseVal.value,y-el.cy.baseVal.value)<19);if(idx<0&&(d<94||d>161))return;drag=e.pointerId;wheel.setPointerCapture(drag);wheel.style.cursor='grabbing';offset=idx>=0?a-deg:0;if(idx<0)spin(a)}
-wheel.onpointermove=e=>{if(drag===e.pointerId){let [a,d]=polar(e);if(d>20)spin(a-offset)}}
-wheel.onpointerup=wheel.onpointercancel=wheel.onlostpointercapture=e=>{if(e.pointerId===drag){drag=null;wheel.style.cursor='grab'}}
-wheel.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();spin(deg+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)*(e.shiftKey?10:1))}}
-update=(custom)=>{let o=custom||cv('hsv')(hex);if(!custom)base=o;deg=r(o.h??0)%360;wheel.setAttribute('aria-valuenow',deg);let h=o.h??0,pts=angles.map((a,i)=>{let t=(a+h)*Math.PI/180,d=harmony?126:70+i*30;return [170+d*Math.sin(t),170-d*Math.cos(t)]});scheme=angles.map((a,i)=>fmt({...o,h:h+a,v:harmony?o.v:[o.v,o.v*.72,o.v*.45][i]}));$('#degree').textContent=o.h==null?'—':deg+'°';$('#hue').value=deg;$('#hue').oninput=e=>spin(+e.target.value)
-$('#wheel').innerHTML='<svg style="display:block;width:100%" viewBox="0 0 340 340">'+rep(120,i=>'<path transform="rotate('+i*3+' 170 170)" d="M170 12L179 12L175.8 76H170Z" fill="hsl('+i*3+' 78% 64%)"/>')+'<polygon points="'+pts.join(' ')+'" fill="none" stroke="#292431" stroke-width="2"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+scheme[i]+'" stroke="#292431" stroke-width="3"/>').join('')+'</svg>'
-$('#pal').innerHTML='<div class=palette>'+scheme.map(swatchBtn).join('')+'</div>';previewFabric(turn);$('#tip').textContent=o.h==null?'灰色没有固定色相。移动色相滑块试用有彩色。':rules[harmony]+' · '+angles.map(a=>r(a+h+360)%360+'°').join(' / ')+(harmony?'。先让一种颜色占大面积，再用其他色做小面积呼应。':'。保持色相与饱和度，降低 B 值来建立层次。')};update()}
 function fabric(){main.innerHTML=title('小萝卜印花','根据参考图重新绘制的练习图案。原始色值来自照片取样，仅供视觉比较。')+'<div class=two><div class=box>'+['萝卜主体','叶片 A','叶片 B','底布'].map((t,i)=>'<div class=between>'+t+'<input aria-label="'+t+'" type=color value="'+colors[i]+'" oninput="colors['+i+']=this.value;draw()"><button id=c'+i+' onclick="colors['+i+']=hex;fabric()">用当前色</button></div>').join('')+'<div class=row><i class=chip style="background:'+hex+'"></i>当前色 '+hex+' <a href="#convert" class=link>换色</a></div><label>花型尺寸<input type=range min=240 max=850 value=460 id=size oninput="draw()"></label><div class=row><button onclick="colors=[\'#ebc0d3\',\'#92c0c7\',\'#c4c8b0\',\'#fff8f0\'];fabric()">还原参考色</button><a class="btn dark" id=download download="huebook.svg">下载印花 SVG</a></div></div><div class=box><div id=preview></div><div id=printpal class=palette></div></div></div>';draw()}
 function draw(){let w=+$('#size').value,s=pattern(...colors.slice(0,3),w,w*.8,colors[3]);$('#preview').innerHTML=s;$('#preview svg').style='width:100%;height:auto';$('#printpal').innerHTML=colors.map(swatchBtn).join('');$('#download').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);colors.forEach((c,i)=>$('#c'+i).textContent='用当前色替换')}
 function diff(){main.innerHTML=title('面料色差实验','输入同一光源、观察者、仪器条件下的两组 CIELAB 读数。下方色块只做 D50 屏幕近似预览。')+'<div class=two>'+['标准样','工厂样'].map((t,i)=>'<div class=box><h3>'+t+'</h3><div class=sw id=s'+i+'></div>'+['L*','a*','b*'].map((k,j)=>'<label class=between>'+k+'<input type=number step=any value="'+[[85,18,3],[81,23,8]][i][j]+'" oninput="calc()"></label>').join('')+'</div>').join('')+'</div><div id=out class="box section"></div>' +link('course5','学习打样流程');calc()}
@@ -109,6 +98,9 @@ function render(){let k=location.hash.slice(1)||'home';$('nav').innerHTML=Object
 #liveFabric svg{width:100%;height:clamp(135px,22vh,215px);border-radius:14px;display:block}.roleKeys{font:13px monospace;margin-top:10px}.roleKeys i{display:inline-block;vertical-align:middle;margin-right:5px;width:16px;height:16px;border-radius:50%;border:1px solid #0002}.labLayout #pal button{padding:20px 0}.labLayout .box>*+*{margin-top:13px}.clothBtns{font-size:14px}#paper .samples{border-radius:12px}#inks button{font-size:14px;padding:7px 10px}
 #gradeView{display:grid;grid-template-columns:1fr 1fr;gap:14px}.frame{background:#eae8ef;border-radius:14px;padding:12px;min-width:0}.frame canvas{display:block;max-height:38vh;margin:auto;max-width:100%;width:auto;height:auto}.frame .between{margin-bottom:10px}.frame button,#desk button{font-size:14px;padding:7px 12px}.picture{width:fit-content;max-width:100%;position:relative;margin:auto}.mark{position:absolute;transform:translate(-50%,-50%);pointer-events:none;border:2px solid white;box-shadow:0 0 0 2px #222;width:21px;height:21px;border-radius:50%}.diagnosis{padding:14px 18px;border-radius:12px;background:#ede9ff;margin:12px 0}.gradeLayout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:20px;align-items:start}.gradeLayout .box{padding:17px}.gradeLayout .tabs{gap:6px;margin:10px 0}.gradeLayout label b{font:15px monospace}.gradeLayout input[type=range]{margin:0;display:block}.gradeLayout p{font-size:15px}.gradeLayout .box>*+*{margin-top:11px}.meter{font:13px/1.8 monospace;display:flex;align-items:center;gap:6px;padding-top:9px;flex-wrap:wrap}.lessonSteps{padding-left:22px;margin:10px 0}.lessonSteps li{margin-bottom:12px}.gradeLayout .picked{background:#282233;color:white}.gradeLayout .chip{width:20px;height:20px}.frame .between{flex-wrap:wrap}.gradeLayout .tabs button{padding:6px 10px}.gradeLayout .box h3{font-size:18px}#desk .row{gap:8px}
 @media(max-width:1000px){.gradeLayout{grid-template-columns:1fr}.labLayout #wheel{max-width:320px;margin:auto}}@media(max-width:680px){#gradeView{gap:5px}.frame{padding:6px}.frame canvas{max-height:30vh}.gradeLayout{gap:10px}.labLayout #wheel{max-width:210px}.labLayout .box{padding:12px}.labLayout .box p.muted{display:none}.labLayout .box>*+*{margin-top:7px}.labLayout #pal button{padding:10px 0}.frame .between{gap:5px}.meter{font-size:12px}.gradeLayout .tabs button{font-size:14px}#liveFabric svg{height:125px}}
+.labGrid{display:grid;grid-template-columns:1fr 1.1fr;align-items:start;gap:18px}.labGrid .box{min-width:0;padding:19px}.labGrid .box>*+*{margin-top:12px}.labGrid button,#setList button{font-size:14px;padding:7px 11px}.labGrid p{font-size:14px;line-height:1.6}#disk{position:relative;max-width:380px;margin:auto;aspect-ratio:1;cursor:crosshair;touch-action:none;user-select:none}#disk canvas{position:absolute;width:86.6667%;top:6.6667%;left:6.6667%;border-radius:50%}#disk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}#selectDots{gap:6px}#selectDots button{font:13px monospace;flex:1;white-space:nowrap}.chosen{outline:2px solid #282238;outline-offset:1px}#editDots label{display:grid;grid-template-columns:95px 1fr 82px;align-items:center;gap:12px;font-size:14px;margin-bottom:6px}.labGrid input[type=number]{padding:5px 7px;font-size:15px;width:82px}#spotHex{width:120px}#angleRows>div{display:grid;grid-template-columns:38px 1fr 1fr;gap:12px;align-items:center;margin:7px 0;font-size:14px}#fabricLive{border-radius:16px;background:#f4f3f6;overflow:hidden}#fabricLive svg,#fabricLive canvas{width:100%;height:auto;max-height:355px;display:block;object-fit:contain}#roles{font:13px monospace;gap:9px}#roles i,#setList i{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid #0002}#setList{display:flex;flex-wrap:wrap;gap:12px}.meter span{display:block;width:100%}.meter strong{color:#5831a2}#adjustments label{margin:5px 0}#adjustments label .between{font-size:14px}.homeTools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.homeTools a{padding:18px;border-radius:18px;background:#dcece7}.homeTools a:nth-child(2){background:#fbe3dc}.homeTools a:last-child{background:#eee7fb}.homeTools p{font-size:14px}.homeTools a:hover{box-shadow:0 4px 0 #0001}.hero .row{max-width:48%}
+@media(max-width:850px){.labGrid,.homeTools{grid-template-columns:1fr}.labGrid #disk{max-width:270px}.labGrid .box{padding:13px}#angleRows>div{gap:4px;grid-template-columns:33px 1fr 1fr}.hero .row{max-width:none}.labGrid input[type=number]{width:72px}#editDots label{grid-template-columns:85px 1fr 72px;gap:5px}.homeTools a{padding:12px 17px}}
+#miniMotif{display:none}@media(max-width:850px){#miniMotif{display:block}#miniMotif svg,#miniMotif canvas{display:block;height:95px;width:100%;object-fit:contain;border-radius:12px}}
 </style><script>
 const chapters=['视觉感知','数字色值','配色法则','色调美学','摄影调色','光与材料','色彩科学','印花生产']
 const entries=`同时对比|Simultaneous contrast|contrast|两块完全相同的粉色，置于不同明暗或色相的底色上，看起来会有差异。视觉系统会参照周围环境判断颜色。|把粉色包边放在米白与深蓝底布上。先预测哪边更亮，再把背景差异降至零。
@@ -415,11 +407,6 @@ repaint()
 
 </script><script>
 let labColors=[]
-function previewFabric(turn){
- const n=scheme.length,at=i=>scheme[(i+turn)%n]
- labColors=[at(0),at(1),n===2?at(1):at(2),colors[3]]
- $('#liveFabric').innerHTML=pattern(...labColors.slice(0,3),460,190,labColors[3])+'<div class="row roleKeys">'+labColors.slice(0,3).map((c,i)=>'<span><i style="background:'+c+'"></i>'+['萝卜','叶 A','叶 B'][i]+' '+c.toUpperCase()+'</span>').join('')+'</div>'
-}
 const standardLesson=course
 course=i=>{
  standardLesson(i)
@@ -483,8 +470,8 @@ function tutor(i){select('#apps',i);let [name,steps,source]=docs[i];$('#tutorial
 ;[...$('#apps').children].forEach((b,i)=>b.onclick=()=>tutor(i));tutor(0)
 $('#desk').insertAdjacentHTML('beforeend','<details open><summary>第一次练习 · 试着把三个位置都调近</summary><ol class=lessonSteps><li>看浅色区域，先把曝光推到约 +0.7 EV。比较 ΔL* 与零的距离。</li><li>试着把色温往冷调、色调往绿移。每调一次，看 a* 和 b* 差距有没有缩小。</li><li>切到暗部检查层次，再选主体色看粉球。只改选中色饱和度，观察青球有没有跟着变。</li><li>按「查看原片」回看。单点变好，整张图却不自然时，优先保住产品真实色与纹理。</li></ol><p class=muted>以上起点仅适用于内置练习图。换图后请重新选取三个区域。</p></details>')
 let pics=[$('#pic0'),$('#pic1')],contexts=pics.map(c=>c.getContext('2d',{willReadFrequently:true})),raw,region=0,points,show=false,frame,active=0
-const fields=[['曝光 EV',-2,2,.05],['色温 · 冷 / 暖',-60,60,1],['色调 · 绿 / 品红',-60,60,1],['对比度',-60,60,1],['高光',-80,80,1],['阴影',-80,80,1],['全局饱和度',-100,100,1],['选中色相偏移 °',-90,90,1],['选中色饱和度',-100,100,1],['选中色明暗',-60,60,1]]
-$('#adjustments').innerHTML=fields.map(([t,min,max,step],i)=>(i==7?'<div class=note style="padding:9px;font-size:14px" id=targetHue></div>':'')+'<label><span class=between>'+t+'<b>0</b></span><input type=range aria-label="'+t+'" min="'+min+'" max="'+max+'" step="'+step+'" value=0></label>').join('')
+const fields=[['曝光 EV',-2,2,.05],['色温 · 冷 / 暖',-60,60,1],['色调 · 绿 / 品红',-60,60,1],['对比度',-60,60,1],['高光',-80,80,1],['阴影',-80,80,1],['全局饱和度',-100,100,1],['选中色相偏移 °',-90,90,1],['选中色饱和度',-100,100,1],['选中色明暗',-60,60,1],['L* 明度偏移',-30,30,.5],['a* 绿 − / 红 +',-40,40,.5],['b* 蓝 − / 黄 +',-40,40,.5],['HSB · B 明度偏移 %',-40,40,1]]
+$('#adjustments').innerHTML=fields.map(([t,min,max,step],i)=>(i==10?'<div class=note style="padding:10px;font-size:14px">全局精调 · Lab D50 与 HSB<br>b* 控制蓝黄。B 是最大 RGB 通道占比，按百分点调整。</div>':i==7?'<div class=note style="padding:9px;font-size:14px" id=targetHue></div>':'')+'<label><span class=between>'+t+'<b>0</b></span><input type=range aria-label="'+t+'" min="'+min+'" max="'+max+'" step="'+step+'" value=0></label>').join('')
 let knobs=[...document.querySelectorAll('#adjustments input')],clip=n=>Math.max(0,Math.min(1,n))
 function setCanvas(i,w,h){pics[i].width=w;pics[i].height=h}
 function sampleImage(){
@@ -511,7 +498,7 @@ function sample(i,slot,src){
 }
 function hue(r,g,b){let m=Math.max(r,g,b),d=m-Math.min(r,g,b);if(d<1)return 0;return ((m==r?(g-b)/d:m==g?2+(b-r)/d:4+(r-g)/d)*60+360)%360}
 function paint(){
- let [ev,temp,tint,contrast,hi,lo,sat,shift,fine,bright]=knobs.map(k=>{k.previousElementSibling.lastChild.textContent=k.value;return +k.value})
+ let [ev,temp,tint,contrast,hi,lo,sat,shift,fine,bright,dl,da,db,dv]=knobs.map(k=>{k.previousElementSibling.lastChild.textContent=k.value;return +k.value})
  let target=cv('hsv')(sample(1,2,raw)),h=target.h||0,local=target.s>.06
  $('#targetHue').textContent=local?'局部调整 · 取自主体色 '+r(h)+'° 附近 ±45°':'先在「主体色」点选有颜色的区域，启用局部调整'
  let out=contexts[1].createImageData(raw.width,raw.height),src=raw.data,d=out.data
@@ -525,23 +512,24 @@ function paint(){
  let mult=(1+sat/100)*(1+w*fine/100),f=1+w*(cos-1),s=w*sn
  d[i]=base+mult*((a-y)*f+s*(c-b));d[i+1]=base+mult*((b-y)*f+s*(a-c));d[i+2]=base+mult*((c-y)*f+s*(b-a));d[i+3]=255
  }
+ if(dl||da||db||dv)adjustAxes(d,dl,da,db,dv)
  contexts[1].putImageData(show?raw:out,0,0);report()
 }
 function report(){
  select('#regions',region)
- let labs=pics.map((c,i)=>{let rgb=sample(i,region),o=cv('lab')(rgb),[x,y]=points[region][i];Object.assign(c.nextElementSibling.style,{left:x*100+'%',top:y*100+'%'});$('#read'+i).innerHTML='<i class=chip style="background:'+fmt(rgb)+'"></i>'+fmt(rgb)+' · Lab '+[o.l,o.a,o.b].map(r).join(' ');return o})
+ let labs=pics.map((c,i)=>{let rgb=sample(i,region),o=cv('lab')(rgb),hsv=cv('hsv')(rgb),[x,y]=points[region][i];Object.assign(c.nextElementSibling.style,{left:x*100+'%',top:y*100+'%'});$('#read'+i).innerHTML='<i class=chip style="background:'+fmt(rgb)+'"></i>'+fmt(rgb)+' · RGB '+[rgb.r,rgb.g,rgb.b].map(n=>r(n*255)).join(' ')+'<span>L* '+o.l.toFixed(1)+'　a* '+o.a.toFixed(1)+'　<strong>b* '+o.b.toFixed(1)+'</strong></span><span>H '+(hsv.h==null?'—':r(hsv.h)%360+'°')+'　S '+r(100*hsv.s)+'%　<strong>B '+(100*hsv.v).toFixed(1)+'%</strong></span>';return o})
  let [a,b]=labs,L=b.l-a.l,A=b.a-a.a,B=b.b-a.b,D=C.differenceCiede2000()(a,b)
  let tips=[]
  if(Math.abs(L)>2)tips.push((L>0?'偏亮，降低':'偏暗，提高')+['曝光，注意白色纹理','阴影，避免抬灰黑位','选中色明暗'][region])
  if(region!==2){
- if(Math.abs(B)>2)tips.push(B>0?'偏黄，色温往冷调':'偏蓝，色温往暖调')
+ if(Math.abs(B)>2)tips.push(B>0?'偏黄，降低 b* 或把色温往冷调':'偏蓝，提高 b* 或把色温往暖调')
  if(Math.abs(A)>2)tips.push(A>0?'偏红，色调稍往绿移':'偏绿，色调稍往品红移')
  }else{
  let c=cv('lch')(a),e=cv('lch')(b),delta=((c.h||0)-(e.h||0)+540)%360-180
  if(Math.abs(delta)>3&&Math.min(c.c,e.c)>5)tips.push('尝试向'+(delta>0?'右':'左')+'微调色相，检查相近色区域')
  if(Math.abs(c.c-e.c)>2)tips.push((c.c>e.c?'增加':'降低')+'选中色饱和度')
  }
- $('#diagnosis').innerHTML='<b>'+(show?'原片':'当前图')+' − 参考图　ΔE00 '+D.toFixed(1)+'</b><p>'+['L*','a*','b*'].map((n,i)=>'Δ'+n+' '+[L,A,B][i].toFixed(1)).join('　')+'</p><p>'+(tips.length?'当前取样'+tips.join('。同时')+'。':'这个点已较接近，换个位置检查。')+'</p><p class=muted>5 × 5 像素均值，Lab D50。单点只提示方向。不同材质、光源或构图不能靠一个点判断整张图。</p>'
+ $('#diagnosis').innerHTML='<b>'+(show?'原片':'当前图')+' − 参考图　ΔE00 '+D.toFixed(1)+'</b><p>'+['L*','a*','b*'].map((n,i)=>'Δ'+n+' '+[L,A,B][i].toFixed(1)).join('　')+'　ΔB '+((cv('hsv')(sample(1,region)).v-cv('hsv')(sample(0,region)).v)*100).toFixed(1)+' 个百分点'+'</p><p>'+(tips.length?'当前取样'+tips.join('。同时')+'。':'这个点已较接近，换个位置检查。')+'</p><p class=muted>5 × 5 像素均值，Lab D50。单点只提示方向。不同材质、光源或构图不能靠一个点判断整张图。</p>'
 }
 function compare(flag){show=flag;$('#before').textContent=flag?'返回调整后':'查看原片';$('#before').classList.toggle('picked',flag);paint()}
 function zero(){knobs.forEach(el=>el.value=0);compare(false)}
@@ -561,6 +549,175 @@ pics.forEach((c,i)=>{
 $('#before').onclick=()=>compare(!show);$('#resetGrade').onclick=zero;$('#demo').onclick=sampleImage
 $('#downloadPhoto').onclick=()=>{compare(false);let a=document.createElement('a');a.download='Huebook-grade.png';a.href=pics[1].toDataURL();a.click()}
 sampleImage()
+}
+
+</script><script>
+let motif=null,rawView=false,rememberPalette=null,sets=read('palettes',[])
+const wrapAngle=x=>((x%360)+360)%360,hexRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
+async function loadMotif(file){
+ const bitmap=await createImageBitmap(file)
+ const scale=Math.min(1,1400/Math.max(bitmap.width,bitmap.height)),can=document.createElement('canvas')
+ can.width=Math.max(1,r(bitmap.width*scale));can.height=Math.max(1,r(bitmap.height*scale))
+ const c=can.getContext('2d');c.drawImage(bitmap,0,0,can.width,can.height);bitmap.close()
+ const source=c.getImageData(0,0,can.width,can.height),d=source.data, samples=[]
+ for(let i=0;i<d.length;i+=4*Math.max(1,Math.floor(d.length/70000)))if(d[i+3]>64)samples.push([d[i],d[i+1],d[i+2]])
+ if(!samples.length)throw Error('empty')
+ let centers=[samples[0]]
+ function closest(a,b,c,score=false){
+ let id=0,min=Infinity
+ for(let j=0;j<centers.length;j++){let p=centers[j],ds=(a-p[0])**2+(b-p[1])**2+(c-p[2])**2;if(ds<min){min=ds;id=j}}
+ return score?min:id
+ }
+ while(centers.length<4){let far=-1,next;for(let p of samples){let dist=closest(...p,true);if(dist>far){next=p;far=dist}}centers.push(next)}
+ let counts
+ for(let t=0;t<10;t++){
+ let sums=centers.map(()=>[0,0,0]);counts=[0,0,0,0]
+ for(let p of samples){let j=closest(...p);counts[j]++;for(let k=0;k<3;k++)sums[j][k]+=p[k]}
+ centers=sums.map((v,j)=>counts[j]?v.map(x=>r(x/counts[j])):centers[j])
+ }
+ const bg=counts.indexOf(Math.max(...counts)),order=[0,1,2,3].filter(i=>i!=bg).sort((a,b)=>counts[b]-counts[a]).concat(bg)
+ centers=order.map(j=>centers[j])
+ const ids=new Uint8Array(d.length/4)
+ for(let i=0;i<d.length;i+=4)ids[i/4]=closest(d[i],d[i+1],d[i+2])
+ return {source,centers,ids,palette:centers.map(p=>fmt('rgb('+p.join(',')+')'))}
+}
+function paintMotif(canvas,tones){
+ let {source,centers,ids}=motif,{width,height,data}=source
+ if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+ let ctx=canvas.getContext('2d')
+ if(rawView){ctx.putImageData(source,0,0);return}
+ let out=ctx.createImageData(width,height),pixels=out.data,delta=tones.map((h,i)=>hexRGB(h).map((v,j)=>v-centers[i][j]))
+ for(let i=0;i<data.length;i+=4){let change=delta[ids[i/4]];pixels[i]=data[i]+change[0];pixels[i+1]=data[i+1]+change[1];pixels[i+2]=data[i+2]+change[2];pixels[i+3]=data[i+3]}
+ ctx.putImageData(out,0,0)
+}
+function lab(){
+ const names=['单色','类似色','互补色','分裂互补','三角','正方形','矩形','自由配色']
+ const rules=[[0,0,0],[0,-30,30],[0,180],[0,150,210],[0,120,240],[0,90,180,270],[0,60,180,240]]
+ const point=h=>{let o=cv('hsv')(h);return [o.h??0,o.s*100,o.v*100]}
+ const toHex=([h,s,v])=>fmt({mode:'hsv',h,s:s/100,v:v/100})
+ let pts=[],active=0,turn=0,bg=colors[3],queued=0
+ main.innerHTML=title('配色实验','绕圆心调色相，向外拖提高饱和度。选中任一色点可输入角度、饱和度和明度。')+`
+ <div class=tabs id=rules>${names.map(n=>'<button>'+n+'</button>').join('')}</div>
+ <div class=labGrid><section class=box>
+ <div id=disk tabindex=0 role=group aria-label="实心色盘，方向键调整角度"><canvas width=680 height=680></canvas><svg viewBox="0 0 360 360"></svg></div>
+ <div class=row id=selectDots></div>
+ <div id=editDots></div><div class=row><input id=spotHex aria-label="选中色 HEX" maxlength=7><input id=spotColor aria-label="选中色" type=color><button id=starSpot>收藏单色</button></div>
+ <p class=muted id=ruleNote></p>
+ </section><section class=box>
+ <div class=between><h3>实时换色</h3><input type=file accept="image/png,image/webp,image/jpeg" hidden id=motifFile><button id=uploadMotif>上传图片</button></div>
+ <div id=fabricLive></div><div class=row id=roles></div>
+ <div class=row><button id=rotateRoles>轮换用色</button><label class=row>底色<input type=color id=ground></label><button id=restore>恢复小萝卜</button></div>
+ <div class=row id=customTools><button id=comparePic>看原图</button><button id=extract>取回原图配色</button></div>
+ <p class=muted id=fabricHelp></p>
+ <div class=row><button class=dark id=exportPic>导出图案</button><button id=saveAll>保存整组</button><button id=toCloth>印花编辑</button></div>
+ <hr style="border:0;border-top:1px solid #eee"><h3>角度计算</h3>
+ <div id=angleRows></div><p class=muted>以 1 号为主色。输入目标角度或偏移量，自动换算到 0–359.9°。例如 350° + 30° = 20°。</p>
+ <div class=row><button id=addDot>增加色点</button><button id=removeDot>移除选中点</button></div>
+ </section></div><section class="box section"><h3>我的配色方案</h3><div id=setList></div></section>`
+ $('.labGrid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()})
+ const disk=$('#disk'),canvas=disk.firstChild,ctx=canvas.getContext('2d'),pixels=ctx.createImageData(680,680)
+ for(let i=0;i<680*680;i++){
+ let x=(i%680-339.5)/340,y=(Math.floor(i/680)-339.5)/340,s=Math.min(1,Math.hypot(x,y)),h=wrapAngle(Math.atan2(x,-y)*180/Math.PI)/60
+ for(let j=0;j<3;j++){let k=(h+[5,3,1][j])%6;pixels.data[i*4+j]=255*(1-s*Math.max(0,Math.min(1,k,4-k)))}
+ pixels.data[i*4+3]=255}
+ ctx.putImageData(pixels,0,0)
+ const digits=v=>+v.toFixed(1)
+ function base(h){let [a,s,v]=point(h);if(!s)s=45;if(!v)v=88;pts=rules[harmony].map((d,i)=>[wrapAngle(a+d),s,harmony?v:v*[1,.7,.45][i]])}
+ function snap(){return {pts:pts.map(p=>p.slice()),harmony,bg,turn}}
+ function restore(o){pts=o.pts.map(p=>p.slice());bg=o.bg;turn=o.turn;harmony=o.harmony;active=0;rawView=false;renderAll()}
+ function original(){motif=null;bg='#fff8f0';turn=0;active=0;rawView=false;pts=['#ebc0d3','#92c0c7','#c4c8b0'].map(point);harmony=7;renderAll()}
+ function extract(){bg=motif.palette[3];pts=motif.palette.slice(0,3).map(point);harmony=7;active=0;turn=0;rawView=false;renderAll()}
+ function move(h,s,v){
+ let shift=h-pts[active][0]
+ if(harmony!==7)pts.forEach(p=>p[0]=wrapAngle(p[0]+shift))
+ pts[active]=[wrapAngle(h),Math.max(0,Math.min(100,s)),Math.max(0,Math.min(100,v))]
+ rawView=false;renderAll()
+ }
+ ;[...$('#rules').children].forEach((b,i)=>b.onclick=()=>{harmony=i;if(i!==7){let [h,s,v]=pts[0];pts=rules[i].map((d,j)=>[wrapAngle(h+d),s,i?v:v*[1,.7,.45][j]])}turn=active=0;rawView=false;renderAll()})
+ $('#editDots').innerHTML=['H 色相 °','S 饱和度 %','B 明度 %'].map((label,i)=>'<label>'+label+'<input type=range step=".1" min=0 max="'+(i?100:359.9)+'"><input aria-label="'+label+'" step=".1" type=number></label>').join('')
+ const inputs=[...document.querySelectorAll('#editDots input')]
+ inputs.forEach((el,i)=>{el[i%2?'onchange':'oninput']=()=>{if(!Number.isFinite(el.valueAsNumber))return renderAll();let p=pts[active].slice();p[Math.floor(i/2)]=+el.value;move(...p)}})
+ $('#spotHex').onchange=e=>{let t=e.target.value.trim();if(/^#?[0-9a-f]{6}$/i.test(t))move(...point('#'+t.replace('#','')));else{msg('请输入 6 位 HEX');renderAll()}}
+ $('#spotColor').oninput=e=>move(...point(e.target.value))
+ $('#starSpot').onclick=()=>{set(scheme[active]);save()}
+ const mini=document.createElement('div');mini.id='miniMotif';$('#disk').after(mini)
+ let positions=[],drag=null
+ function polar(e){let b=disk.getBoundingClientRect(),x=(e.clientX-b.left)*360/b.width-180,y=(e.clientY-b.top)*360/b.height-180;return [wrapAngle(Math.atan2(x,-y)*180/Math.PI),Math.min(100,Math.hypot(x,y)/1.56),x+180,y+180]}
+ function handle(e){let [h,s]=polar(e);move(s<.4?pts[active][0]:h,s,pts[active][2])}
+ disk.onpointerdown=e=>{if(e.button!==0||drag!==null)return;let [h,s,x,y]=polar(e),i=positions.map(([a,b],j)=>[Math.hypot(x-a,y-b),j]).sort((a,b)=>a[0]-b[0])[0];drag=e.pointerId;disk.setPointerCapture(drag);if(i[0]<15){active=i[1];renderAll()}else handle(e)}
+ disk.onpointermove=e=>{if(e.pointerId===drag)handle(e)}
+ disk.onlostpointercapture=disk.onpointerup=disk.onpointercancel=()=>drag=null
+ disk.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();let [h,s,v]=pts[active];move(h+({ArrowRight:1,ArrowLeft:-1}[e.key]||0),s+({ArrowUp:1,ArrowDown:-1}[e.key]||0),v)}}
+ function rows(){
+ let a=$('#angleRows')
+ if(a.children.length!==pts.length){
+ a.innerHTML=pts.map((_,i)=>'<div><button>'+(i+1)+'</button><label>角度 <input type=number step=".1" aria-label="色点'+(i+1)+'角度"></label>'+(i?'<label>偏移 <input type=number step=".1" aria-label="色点'+(i+1)+'偏移"></label>':'<b>主色</b>')+'</div>').join('')
+ ;[...a.children].forEach((row,i)=>{row.firstChild.onclick=()=>{active=i;renderAll()};row.querySelectorAll('input').forEach((el,j)=>el.onchange=()=>{
+ if(Number.isFinite(el.valueAsNumber)){active=i;if(i)harmony=7;move((j?pts[0][0]:0)+el.valueAsNumber,pts[i][1],pts[i][2])}else renderAll()})})
+ }
+ ;[...a.children].forEach((row,i)=>{row.firstChild.style.background=scheme[i];row.firstChild.style.color=ink(scheme[i]);row.querySelectorAll('input').forEach((el,j)=>{if(document.activeElement!==el||el.value!=='')el.value=digits(wrapAngle(pts[i][0]-(j?pts[0][0]:0)))%360})})
+ }
+ function renderAll(){
+ scheme=pts.map(toHex);let at=i=>scheme[(turn+i)%scheme.length];labColors=[at(0),at(1),at(pts.length===2?1:2),bg]
+ let p=pts[active]
+ canvas.style.filter='brightness('+p[2]+'%)'
+ positions=pts.map(([h,s])=>[180+1.56*s*Math.sin(h*Math.PI/180),180-1.56*s*Math.cos(h*Math.PI/180)])
+ disk.lastChild.innerHTML=rep(12,i=>'<text x="'+(180+170*Math.sin(i*Math.PI/6))+'" y="'+(184-170*Math.cos(i*Math.PI/6))+'" font-size="11" text-anchor="middle">'+i*30+'°</text>')+'<polygon points="'+positions.join(' ')+'" fill="none" stroke="white" stroke-width="3"/><polygon points="'+positions.join(' ')+'" fill="none" stroke="#282238" stroke-width="1.4"/>'+positions.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===active?14:10)+'" stroke="'+(i===active?'#15111d':'white')+'" stroke-width="2" fill="'+scheme[i]+'"/><text font-size="12" font-weight="700" x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="'+ink(scheme[i])+'">'+(i+1)+'</text>').join('')
+ $('#selectDots').innerHTML=scheme.map((c,i)=>'<button style="background:'+c+';color:'+ink(c)+'" class="'+(active===i?'chosen':'')+'">'+(i+1)+' '+c.toUpperCase()+'</button>').join('')
+ ;[...$('#selectDots').children].forEach((b,i)=>b.onclick=()=>{active=i;renderAll()})
+ ;[...$('#rules').children].forEach((b,i)=>b.classList.toggle('on',i===harmony))
+ inputs.forEach((el,i)=>el.value=digits(p[Math.floor(i/2)])%(i<2?360:101))
+ $('#spotHex').value=scheme[active].toUpperCase();$('#spotColor').value=scheme[active];$('#ground').value=bg
+ $('#ruleNote').textContent=(harmony===7?'自由配色 · 每个色点独立移动。':'角度联动 · 拖动任意色点同步旋转。修改副色的角度或偏移后，切到自由配色。')+'色盘亮度跟随选中点。'
+ $('#addDot').disabled=pts.length>=6;$('#removeDot').disabled=pts.length<=2
+ rows();rememberPalette={...snap(),seed:hex}
+ $('#customTools').style.display=motif?'flex':'none';$('#toCloth').hidden=!!motif
+ $('#comparePic').textContent=rawView?'返回换色':'看原图'
+ $('#roles').innerHTML=labColors.map((c,i)=>'<span><i style="background:'+c+'"></i>'+(motif?['色区 A','色区 B','色区 C','底色']:['萝卜','叶 A','叶 B','底色'])[i]+' '+c+'</span>').join('')
+ $('#fabricHelp').textContent=motif?'按相近颜色分为最多四区，最大色区作为底色。适合平面花稿，照片为近似效果。仅本机处理，导出最长边 1400 px。':'图案使用三色和底色，点「轮换用色」试其他组合。可上传 PNG、JPG、WebP。'
+ if(!motif)mini.innerHTML=pattern(...labColors.slice(0,3),360,112,bg).replaceAll('radish','miniRadish')
+ if(motif){if(!$('#miniMapped'))mini.innerHTML='<canvas id=miniMapped width=320 height=140></canvas>';if(!$('#mapped'))$('#fabricLive').innerHTML='<canvas id=mapped></canvas>';cancelAnimationFrame(queued);queued=requestAnimationFrame(()=>{if(motif&&$('#mapped')){let src=$('#mapped');paintMotif(src,labColors);let ctx=$('#miniMapped').getContext('2d'),scale=Math.min(320/src.width,140/src.height);ctx.clearRect(0,0,320,140);ctx.drawImage(src,(320-src.width*scale)/2,0,src.width*scale,src.height*scale)}})}
+ else $('#fabricLive').innerHTML=pattern(...labColors.slice(0,3),460,270,bg)
+ }
+ $('#addDot').onclick=()=>{harmony=7;let [h,s,v]=pts.at(-1);pts.push([wrapAngle(h+35),s,v]);active=pts.length-1;renderAll()}
+ $('#removeDot').onclick=()=>{harmony=7;pts.splice(active,1);turn=active=0;renderAll()}
+ $('#rotateRoles').onclick=()=>{turn=(turn+1)%pts.length;rawView=false;renderAll()}
+ $('#ground').oninput=e=>{bg=e.target.value;rawView=false;renderAll()}
+ $('#restore').onclick=original
+ $('#uploadMotif').onclick=()=>$('#motifFile').click()
+ $('#motifFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;e.target.value='';try{let data=await loadMotif(file);if(disk.isConnected){motif=data;extract()}}catch{msg('请换一张有可见内容的 PNG、JPEG 或 WebP 图片')}}
+ $('#comparePic').onclick=()=>{rawView=!rawView;renderAll()}
+ $('#extract').onclick=extract
+ $('#toCloth').onclick=()=>{colors=labColors.slice();location.hash='print'}
+ $('#exportPic').onclick=()=>{let a=document.createElement('a');if(motif){let c=$('#mapped');paintMotif(c,labColors);a.download='Huebook.png';a.href=c.toDataURL()}else{a.download='Huebook.svg';a.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pattern(...labColors.slice(0,3),920,740,bg))}a.click()}
+ function list(){
+ let box=$('#setList');box.innerHTML=sets.length?'':'<p>保存色点、角度、用色顺序和底色。图片不会保存。</p>'
+ sets.forEach((o,i)=>{let card=document.createElement('div');card.className='row';card.innerHTML='<button>'+names[o.harmony]+'　'+[...o.pts.map(toHex),o.bg].map(c=>'<i style="background:'+c+'"></i>').join('')+'</button><button>移除</button>';card.firstChild.onclick=()=>{restore(o);disk.scrollIntoView({block:'center'})};card.lastChild.onclick=()=>{sets.splice(i,1);write('palettes',sets);list()};box.append(card)})
+ }
+ $('#saveAll').onclick=()=>{sets.unshift(snap());write('palettes',sets);list();msg('已保存在本页下方')}
+ if(rememberPalette&&rememberPalette.seed===hex)restore(rememberPalette)
+ else{harmony=3;base(hex);renderAll()}
+ list()
+}
+// CIELAB D50 via D50-adapted sRGB matrices. Round only at final display.
+const linearByte=Float64Array.from({length:256},(_,n)=>n<=10?n/3294.6:((n/255+.055)/1.055)**2.4)
+const encodedByte=Float64Array.from({length:65536},(_,i)=>255*(i/65535<=.0031308?12.92*i/65535:1.055*(i/65535)**(1/2.4)-.055))
+function adjustAxes(d,dl,da,db,dv){
+ const f=x=>x>216/24389?Math.cbrt(x):(24389/27*x+16)/116
+ const inv=x=>x>6/29?x*x*x:27*(116*x-16)/24389
+ const enc=x=>encodedByte[Math.max(0,Math.min(65535,Math.round(x*65535)))]
+ for(let i=0;i<d.length;i+=4){
+ let R=d[i],G=d[i+1],B=d[i+2]
+ if(dl||da||db){
+ let a=linearByte[R],b=linearByte[G],c=linearByte[B]
+ let x=inv(f((.4360747*a+.3850649*b+.1430804*c)/.96422)+dl/116+da/500)*.96422
+ let y=inv(f(.2225045*a+.7168786*b+.0606169*c)+dl/116)
+ let z=inv(f((.0139322*a+.0971045*b+.7141733*c)/.82521)+dl/116-db/200)*.82521
+ R=enc(3.1338561*x-1.6168667*y-.4906146*z);G=enc(-.9787684*x+1.9161415*y+.033454*z);B=enc(.0719453*x-.2289914*y+1.4052427*z)
+ }
+ if(dv){let top=Math.max(R,G,B),v=Math.max(0,Math.min(255,top+dv*2.55));if(top){R*=v/top;G*=v/top;B*=v/top}else R=G=B=v}
+ d[i]=R;d[i+1]=G;d[i+2]=B
+ }
 }
 
 </script><script>onhashchange=render;render()
